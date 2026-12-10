@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUCKY ZONE</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #080711;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, #32104e, #080711 75%);
+}
+
+.orb {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: float 6s infinite alternate;
+}
+
+.orb1 {
+  background: #a020ff;
+  top: 5%;
+  left: 5%;
+}
+
+.orb2 {
+  background: #ff1744;
+  bottom: 5%;
+  right: 5%;
+}
+
+@keyframes float {
+  to { transform: translate(80px, -60px); }
+}
+
+.container {
+  width: 92%;
+  max-width: 480px;
+  padding: 35px 22px;
+  text-align: center;
+  border: 1px solid #ffffff25;
+  border-radius: 30px;
+  background: #ffffff0d;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 70px #9c27ff30;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.logo span {
+  color: #d45aff;
+}
+
+.circle {
+  width: 125px;
+  height: 125px;
+  margin: 35px auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #922aff, #ed236a);
+  box-shadow: 0 0 40px #d45aff;
+  animation: pulse 2s infinite;
+}
+
+.circle span {
+  font-size: 65px;
+  font-weight: bold;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.1); }
+}
+
+h1 {
+  font-size: clamp(27px, 6vw, 38px);
+  line-height: 1.3;
+}
+
+h1 span {
+  color: #d45aff;
+  text-shadow: 0 0 20px #d45aff;
+}
+
+.description {
+  margin: 20px 0 28px;
+  color: #c4b9d0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+button {
+  width: 100%;
+  padding: 20px 10px;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(100deg, #922aff, #ed236a);
+  box-shadow: 0 0 30px #b42aff70;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+button:hover {
+  box-shadow: 0 0 45px #e52aff;
+}
+
+button:disabled {
+  opacity: .7;
+}
+
+#status {
+  margin-top: 22px;
+  color: #d5aaff;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 35px;
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.error-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #080000f5;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.error-screen.active {
+  display: flex;
+  animation: flash .15s infinite alternate;
+}
+
+.error-content {
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 20px;
+  text-align: center;
+  border: 2px solid red;
+  box-shadow: 0 0 50px red;
+  animation: shake .12s infinite;
+}
+
+.warning {
+  color: red;
+  font-size: 70px;
+}
+
+.error-content h2 {
+  color: red;
+  font-size: 32px;
+  margin: 15px 0;
+  text-shadow: 0 0 20px red;
+}
+
+.error-content p {
+  letter-spacing: 5px;
+}
+
+.loading-line {
+  height: 5px;
+  background: #300000;
+  margin: 25px 0;
+}
+
+.loading-line div {
+  height: 100%;
+  background: red;
+  animation: loading .7s infinite alternate;
+}
+
+@keyframes loading {
+  to { width: 100%; }
+}
+
+@keyframes shake {
+  0% { transform: translate(2px, 1px); }
+  50% { transform: translate(-2px, -1px); }
+  100% { transform: translate(1px, -2px); }
+}
+
+@keyframes flash {
+  to { background: #240000f5; }
+}
+
+@media(max-width: 380px) {
+  .container { padding: 25px 15px; }
+  button { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+</div>
+
+<main class="container">
+
+  <div class="logo">LUCKY <span>ZONE</span></div>
+
+  <div class="circle">
+    <span>?</span>
+  </div>
+
+  <h1>
+    OMADINGIZNI<br>
+    <span>SINAB KO'RING</span>
+  </h1>
+
+  <p class="description">
+    Balki bugun sizning omadli kuningizdir!
+    Tugmani bosing va omadingizni sinab ko'ring.
+  </p>
+
+  <button id="startBtn">
+    OMADINGIZNI SINAB KO'RING ➜
+  </button>
+
+  <div id="status">
+    ✦ Omad siz tomonda bo'lsin!
+  </div>
+
+  <div class="footer">
+    <span>LUCKY ZONE</span>
+    <span>© 2026</span>
+  </div>
+
+</main>
+
+<div class="error-screen" id="errorScreen">
+  <div class="error-content">
+    <div class="warning">⚠</div>
+    <h2>ERROR 0x404</h2>
+    <p>SYSTEM WARNING</p>
+    <div class="loading-line">
+      <div></div>
+    </div>
+    <small>SYSTEM FAILURE DETECTED...</small>
+  </div>
+</div>
+
+<script>
+const button = document.getElementById("startBtn");
+const statusText = document.getElementById("status");
+const errorScreen = document.getElementById("errorScreen");
+
+let busy = false;
+let vibrationTimer;
+
+button.addEventListener("click", () => {
+  if (busy) return;
+
+  busy = true;
+  button.disabled = true;
+  button.textContent = "SYSTEM CHECKING...";
+
+  statusText.textContent = "✦ Omadingiz tekshirilmoqda...";
+
+  // Boshlang'ich vibratsiya
+  if (navigator.vibrate) {
+    navigator.vibrate([500, 200, 500]);
+  }
+
+  // 1.5 soniyadan keyin ERROR
+  setTimeout(() => {
+    errorScreen.classList.add("active");
+
+    statusText.textContent = "⚠ SYSTEM FAILURE!";
+    button.textContent = "CRITICAL ERROR 0x404";
+
+    // Takroriy vibratsiya
+    vibrationTimer = setInterval(() => {
+      if (navigator.vibrate) {
+        navigator.vibrate([500, 200, 500, 200, 800]);
+      }
+    }, 4000);
+
+  }, 1500);
+
+  // 2 daqiqadan keyin tugaydi
+  setTimeout(() => {
+    clearInterval(vibrationTimer);
+
+    if (navigator.vibrate) {
+      navigator.vibrate(0);
+    }
+
+    errorScreen.classList.remove("active");
+
+    button.disabled = false;
+    button.textContent = "OMADINGIZNI YANA SINANG ➜";
+
+    statusText.textContent = "✦ Tizim qayta ishga tushdi!";
+
+    busy = false;
+
+  }, 120000);
+});
+</script>
+
+</body>
+</html>
